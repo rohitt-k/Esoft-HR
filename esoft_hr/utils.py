@@ -97,6 +97,9 @@ def _map_status_to_attendance(status_raw):
 		return "On Leave"
 	if "half" in s:
 		return "Half Day"
+	if "home" in s:
+		return "Work From Home"
+
 	return "Absent"
 
 
