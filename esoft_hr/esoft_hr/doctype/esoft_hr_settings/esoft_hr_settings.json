@@ -1,0 +1,64 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-08-26 11:12:33.724259",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "lookback_period_days",
+  "sync_frequency_days",
+  "last_successful_run",
+  "import_status_notification_recipients"
+ ],
+ "fields": [
+  {
+   "default": "35",
+   "fieldname": "lookback_period_days",
+   "fieldtype": "Int",
+   "label": "Lookback Period (in Days)"
+  },
+  {
+   "default": "7",
+   "fieldname": "sync_frequency_days",
+   "fieldtype": "Int",
+   "label": "Sync Frequency (in Days)"
+  },
+  {
+   "fieldname": "last_successful_run",
+   "fieldtype": "Datetime",
+   "label": "Last Successful Run",
+   "read_only": 1
+  },
+  {
+   "fieldname": "import_status_notification_recipients",
+   "fieldtype": "Table MultiSelect",
+   "label": "Import Status Notification Recipients",
+   "options": "Import Status Recipients"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-08-26 12:58:57.848952",
+ "modified_by": "Administrator",
+ "module": "Esoft Hr",
+ "name": "Esoft HR Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

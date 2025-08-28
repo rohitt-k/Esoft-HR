@@ -148,6 +148,11 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
+scheduler_events = {
+	"daily": [  # Changed from "weekly" to "daily"
+		"esoft_hr.utils.sync_attendance_from_api"
+	]
+}
 # scheduler_events = {
 # 	"all": [
 # 		"esoft_hr.tasks.all"
@@ -241,4 +246,3 @@ app_license = "mit"
 # default_log_clearing_doctypes = {
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
-
