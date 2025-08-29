@@ -35,9 +35,6 @@ def get_api_config():
 
 
 def _parse_iso_datetime_to_date(date_str):
-	"""Parse ISO datetime like '2025-07-04T00:00:00' (with or without Z) -> date object.
-	Returns None on failure.
-	"""
 	if not date_str:
 		return None
 	try:
@@ -85,22 +82,19 @@ def fetch_attendance_data():
 
 
 def _map_status_to_attendance(status_raw):
-	"""Normalize external attendanceStatus to ERPNext Attendance.status"""
 	if not status_raw:
 		return "Absent"
-	s = str(status_raw).strip().lower()
-	if s in ("present", "p", "presented", "in"):
-		return "Present"
-	if s in ("absent", "a", "not present"):
-		return "Absent"
-	if "leave" in s:
-		return "On Leave"
-	if "half" in s:
-		return "Half Day"
-	if "home" in s:
-		return "Work From Home"
 
-	return "Absent"
+	direct_map = {
+		"present": "Present",
+		"absent": "Absent",
+		"on leave": "On Leave",
+		"half day": "Half Day",
+		"work from home": "Work From Home",
+	}
+	s = str(status_raw).strip().lower()
+
+	return direct_map.get(s, "Absent")
 
 
 # def create_employee_if_not_exists(emp_code, employee_name, company=None):
@@ -230,7 +224,7 @@ def process_attendance_record(record, cfg):
 				{
 					"doctype": "Leave Application",
 					"employee": employee,
-					"leave_type": leave_type or "Privilege",
+					"leave_type": leave_type or "Privilege Leave",
 					"from_date": attendance_date,
 					"to_date": attendance_date,
 					"company": company,
